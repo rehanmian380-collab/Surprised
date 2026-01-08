@@ -1,0 +1,911 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love Aqsa - Happy Birthday!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background: #0a0a1a;
+        }
+        
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .video-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(106, 17, 103, 0.7), rgba(22, 22, 72, 0.8));
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+        
+        .main-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 4.5rem;
+            color: #ff9ec0;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.7);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #a3d9ff;
+            margin-bottom: 20px;
+        }
+        
+        .date {
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b9d;
+            opacity: 0;
+            animation: floatUp 15s linear infinite;
+        }
+        
+        .couple-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .name-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 50px;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 250px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s;
+        }
+        
+        .name-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .my-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #a3d9ff;
+        }
+        
+        .her-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: #ff9ec0;
+            text-shadow: 0 0 15px rgba(255, 158, 192, 0.7);
+        }
+        
+        .heart-connector {
+            font-size: 4rem;
+            color: #ff4d8d;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .love-letter {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 800px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1.8s ease-out;
+        }
+        
+        .love-letter::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff9ec0, #a3d9ff);
+        }
+        
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ff9ec0;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .letter-content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #a3d9ff;
+            text-align: right;
+            margin-top: 20px;
+        }
+        
+        .memories-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #ff9ec0;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(255, 158, 192, 0.5);
+        }
+        
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .memory-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s;
+            cursor: pointer;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .memory-icon {
+            font-size: 4rem;
+            color: #ff9ec0;
+            margin-bottom: 20px;
+        }
+        
+        .memory-title {
+            font-size: 1.5rem;
+            color: #a3d9ff;
+            margin-bottom: 10px;
+        }
+        
+        .memory-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .promise-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 60px auto;
+            max-width: 800px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .promise-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff9ec0;
+            margin-bottom: 30px;
+        }
+        
+        .promise-content {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .promise-box {
+            display: inline-block;
+            background: rgba(255, 158, 192, 0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 2px solid #ff9ec0;
+            font-size: 1.3rem;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        .promise-box:hover {
+            background: rgba(255, 158, 192, 0.4);
+            transform: scale(1.05);
+        }
+        
+        .gift-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .gift-box {
+            background: linear-gradient(135deg, rgba(255, 158, 192, 0.2), rgba(163, 217, 255, 0.2));
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s;
+        }
+        
+        .gift-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .gift-box::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            top: 0;
+            left: -100%;
+            animation: shine 4s infinite;
+        }
+        
+        .gift-icon {
+            font-size: 5rem;
+            color: #ff9ec0;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        .gift-text {
+            font-size: 2rem;
+            color: #a3d9ff;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .hidden-gift {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 1s;
+        }
+        
+        .hidden-gift h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff9ec0;
+            margin-bottom: 20px;
+        }
+        
+        .hidden-gift p {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 158, 192, 0.3);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .music-btn:hover {
+            background: rgba(255, 158, 192, 0.6);
+            transform: scale(1.1);
+        }
+        
+        .music-title {
+            font-size: 1.1rem;
+            color: #a3d9ff;
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #a3d9ff;
+            font-size: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+        
+        .footer-heart {
+            color: #ff9ec0;
+            animation: heartbeat 1.5s infinite;
+            margin: 0 10px;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.3); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            20% { transform: scale(1); }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .name-box {
+                padding: 20px 30px;
+                min-width: 200px;
+            }
+            
+            .my-name, .her-name {
+                font-size: 2rem;
+            }
+            
+            .love-letter, .promise-section {
+                padding: 25px;
+            }
+            
+            .letter-title, .promise-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Video -->
+    <div class="video-container">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-romantic-couple-watching-the-sunset-3155-large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <!-- Background Overlay -->
+    <div class="overlay"></div>
+    
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <header>
+            <h1 class="main-title">Happy Birthday Aqsa!</h1>
+            <p class="subtitle">My love, my joy, my everything</p>
+            <div class="date">January 8, 2026 - Our First Birthday Together</div>
+        </header>
+        
+        <div class="couple-section">
+            <div class="name-box">
+                <div class="my-name">Rehan</div>
+                <div style="font-size: 1.2rem; color: #a3d9ff; margin-top: 10px;">Your Love</div>
+            </div>
+            
+            <div class="heart-connector">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <div class="name-box">
+                <div class="her-name">Aqsa</div>
+                <div style="font-size: 1.2rem; color: #ff9ec0; margin-top: 10px;">My Beautiful Queen</div>
+            </div>
+        </div>
+        
+        <div class="love-letter">
+            <h2 class="letter-title">To My Dearest Aqsa,</h2>
+            <div class="letter-content">
+                <p>On this special day, the day you came into this world, I want to remind you how incredibly special you are to me. This is our first birthday together, and I promise to make it a memory we'll cherish forever.</p>
+                <p>From the moment I met you, my life has been filled with colors I never knew existed. Your smile brightens my darkest days, your laughter is my favorite melody, and your love is the greatest gift I've ever received.</p>
+                <p>Today, on your birthday, I want to thank you for being you - for your kindness, your compassion, your strength, and your beautiful soul. You are more amazing than you could ever realize.</p>
+                <p>I look forward to celebrating many more birthdays with you, creating countless memories, and growing old together. You are my today and all of my tomorrows.</p>
+            </div>
+            <div class="signature">With all my love,<br>Rehan</div>
+        </div>
+        
+        <div class="memories-section">
+            <h2 class="section-title">Our Journey Together</h2>
+            <div class="memory-grid">
+                <div class="memory-card" id="memory1">
+                    <div class="memory-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="memory-title">First Meeting</h3>
+                    <p class="memory-text">The day my world changed forever</p>
+                </div>
+                
+                <div class="memory-card" id="memory2">
+                    <div class="memory-icon">
+                        <i class="fas fa-laugh-beam"></i>
+                    </div>
+                    <h3 class="memory-title">Endless Laughter</h3>
+                    <p class="memory-text">Every moment with you is filled with joy</p>
+                </div>
+                
+                <div class="memory-card" id="memory3">
+                    <div class="memory-icon">
+                        <i class="fas fa-hands-holding-heart"></i>
+                    </div>
+                    <h3 class="memory-title">Your Kindness</h3>
+                    <p class="memory-text">Your heart is the most beautiful thing about you</p>
+                </div>
+                
+                <div class="memory-card" id="memory4">
+                    <div class="memory-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="memory-title">Future Dreams</h3>
+                    <p class="memory-text">I can't wait for all our tomorrows together</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="promise-section">
+            <h2 class="promise-title">My Promises to You</h2>
+            <div class="promise-content">
+                On your special day, I want to make you these promises:
+            </div>
+            <div class="promise-box">To always cherish you</div>
+            <div class="promise-box">To make you smile every day</div>
+            <div class="promise-box">To support your dreams</div>
+            <div class="promise-box">To love you more each day</div>
+            <div class="promise-box">To be your safe haven</div>
+            <div class="promise-box">To celebrate every moment with you</div>
+        </div>
+        
+        <div class="gift-section">
+            <div class="gift-box" id="giftBox">
+                <div class="gift-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="gift-text">Open Your Birthday Gift</div>
+            </div>
+            
+            <div class="hidden-gift" id="hiddenGift">
+                <h3>My Gift to You, Aqsa</h3>
+                <p>My love, this virtual gift is just a small token of what I feel for you.</p>
+                <p>Your real gift is waiting for you, but more importantly, my gift to you is my unwavering love, my endless support, and my promise to always be by your side.</p>
+                <p>I've planned a special day for us:</p>
+                <ul style="text-align: left; margin: 20px 0; padding-left: 20px;">
+                    <li>A romantic breakfast in bed</li>
+                    <li>A surprise outing to your favorite place</li>
+                    <li>A heartfelt gift that I've carefully chosen</li>
+                    <li>A candlelit dinner under the stars</li>
+                    <li>And a lifetime of love to follow</li>
+                </ul>
+                <p>Happy birthday, my love. Today and every day, I'm grateful for you.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with <span class="footer-heart"><i class="fas fa-heart"></i></span> by Rehan for Aqsa's Birthday</p>
+            <p>January 8, 2026 - The first of many birthdays together</p>
+        </footer>
+    </div>
+    
+    <!-- Music Player -->
+    <div class="music-player">
+        <span class="music-title">Romantic Music</span>
+        <button class="music-btn" id="playBtn">
+            <i class="fas fa-play"></i>
+        </button>
+        <button class="music-btn" id="pauseBtn">
+            <i class="fas fa-pause"></i>
+        </button>
+        <button class="music-btn" id="stopBtn">
+            <i class="fas fa-stop"></i>
+        </button>
+    </div>
+    
+    <!-- Audio for romantic music -->
+    <audio id="romanticMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 50;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                // Random position
+                heart.style.left = Math.random() * 100 + 'vw';
+                
+                // Random size
+                const size = Math.random() * 30 + 20;
+                heart.style.fontSize = size + 'px';
+                
+                // Random color
+                const colors = ['#ff9ec0', '#ff6b9d', '#ff4d8d', '#a3d9ff', '#6eb5ff'];
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random animation delay and duration
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.animationDuration = Math.random() * 10 + 10 + 's';
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Memory card interactions
+        const memoryCards = document.querySelectorAll('.memory-card');
+        memoryCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const memoryId = this.id;
+                let message = "";
+                
+                switch(memoryId) {
+                    case 'memory1':
+                        message = "Aqsa, from the moment I met you, I knew my life would never be the same. Your presence brought a light into my world that I never knew was missing.";
+                        break;
+                    case 'memory2':
+                        message = "Your laughter is my favorite sound in the world. It's contagious, beautiful, and never fails to make my day better, no matter what.";
+                        break;
+                    case 'memory3':
+                        message = "Your kindness inspires me every day. The way you care for others, your compassion, and your gentle heart make you the most beautiful person I know.";
+                        break;
+                    case 'memory4':
+                        message = "I dream of our future together - all the adventures we'll have, the challenges we'll overcome, and the love that will only grow stronger with time.";
+                        break;
+                }
+                
+                // Create a romantic message popup
+                const popup = document.createElement('div');
+                popup.style.position = 'fixed';
+                popup.style.top = '50%';
+                popup.style.left = '50%';
+                popup.style.transform = 'translate(-50%, -50%)';
+                popup.style.background = 'rgba(255, 255, 255, 0.15)';
+                popup.style.backdropFilter = 'blur(20px)';
+                popup.style.padding = '30px';
+                popup.style.borderRadius = '20px';
+                popup.style.border = '1px solid rgba(255, 255, 255, 0.3)';
+                popup.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.5)';
+                popup.style.maxWidth = '500px';
+                popup.style.zIndex = '1000';
+                popup.style.textAlign = 'center';
+                popup.style.animation = 'fadeIn 0.5s';
+                
+                popup.innerHTML = `
+                    <h3 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #ff9ec0; margin-bottom: 20px;">For My Aqsa</h3>
+                    <p style="font-size: 1.3rem; line-height: 1.6; margin-bottom: 25px;">${message}</p>
+                    <button id="closePopup" style="background: rgba(255, 158, 192, 0.3); color: white; border: none; padding: 12px 30px; border-radius: 50px; font-size: 1.1rem; cursor: pointer; transition: all 0.3s;">Close</button>
+                `;
+                
+                document.body.appendChild(popup);
+                
+                // Add hearts around the popup
+                for(let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        createFloatingHeartNear(popup);
+                    }, i * 100);
+                }
+                
+                // Close popup button
+                document.getElementById('closePopup').addEventListener('click', function() {
+                    document.body.removeChild(popup);
+                });
+                
+                // Close popup when clicking outside
+                popup.addEventListener('click', function(e) {
+                    if(e.target === this) {
+                        document.body.removeChild(popup);
+                    }
+                });
+            });
+        });
+        
+        // Create a heart near an element
+        function createFloatingHeartNear(element) {
+            const rect = element.getBoundingClientRect();
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.position = 'fixed';
+            heart.style.left = (rect.left + Math.random() * rect.width) + 'px';
+            heart.style.top = (rect.top + Math.random() * rect.height) + 'px';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.zIndex = '999';
+            heart.style.animation = 'floatUp 5s linear forwards';
+            
+            const colors = ['#ff9ec0', '#ff6b9d', '#ff4d8d'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(heart);
+            
+            // Remove heart after animation
+            setTimeout(() => {
+                if(heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 5000);
+        }
+        
+        // Gift box interaction
+        const giftBox = document.getElementById('giftBox');
+        const hiddenGift = document.getElementById('hiddenGift');
+        
+        giftBox.addEventListener('click', function() {
+            hiddenGift.style.display = 'block';
+            giftBox.innerHTML = `
+                <div class="gift-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="gift-text">Gift Opened!</div>
+            `;
+            giftBox.style.background = 'linear-gradient(135deg, rgba(255, 158, 192, 0.4), rgba(163, 217, 255, 0.4))';
+            
+            // Scroll to the gift
+            hiddenGift.scrollIntoView({ behavior: 'smooth' });
+            
+            // Create celebration hearts
+            for(let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createFloatingHeartNear(giftBox);
+                }, i * 100);
+            }
+        });
+        
+        // Music player functionality
+        const audio = document.getElementById('romanticMusic');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        
+        playBtn.addEventListener('click', () => {
+            audio.play();
+            // Create hearts when music plays
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createFloatingHeartNear(playBtn);
+                }, i * 150);
+            }
+        });
+        
+        pauseBtn.addEventListener('click', () => {
+            audio.pause();
+        });
+        
+        stopBtn.addEventListener('click', () => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create floating hearts
+            createHearts();
+            
+            // Auto-play music after a delay (with user interaction simulation)
+            setTimeout(() => {
+                // Create a fake user interaction to allow autoplay
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        // Autoplay was prevented, wait for user interaction
+                        console.log("Autoplay prevented. Music will start when user interacts.");
+                    });
+                }
+            }, 3000);
+            
+            // Show welcome message
+            setTimeout(() => {
+                alert("Happy Birthday, Aqsa! This is a special surprise from Rehan. Click on the memory cards and gift box to discover love messages. ❤️");
+            }, 1000);
+            
+            // Create occasional floating hearts
+            setInterval(() => {
+                createFloatingHeartNear(document.querySelector('.container'));
+            }, 3000);
+        });
+        
+        // Create a romantic message on page load
+        window.onload = function() {
+            // Create initial romantic message
+            setTimeout(() => {
+                const welcomeMessage = document.createElement('div');
+                welcomeMessage.style.position = 'fixed';
+                welcomeMessage.style.top = '20px';
+                welcomeMessage.style.left = '50%';
+                welcomeMessage.style.transform = 'translateX(-50%)';
+                welcomeMessage.style.background = 'rgba(255, 158, 192, 0.2)';
+                welcomeMessage.style.backdropFilter = 'blur(10px)';
+                welcomeMessage.style.padding = '15px 30px';
+                welcomeMessage.style.borderRadius = '50px';
+                welcomeMessage.style.border = '1px solid rgba(255, 255, 255, 0.3)';
+                welcomeMessage.style.zIndex = '1000';
+                welcomeMessage.style.animation = 'fadeIn 1s, fadeIn 1s 4s reverse forwards';
+                welcomeMessage.style.textAlign = 'center';
+                welcomeMessage.innerHTML = `
+                    <span style="color: #ff9ec0; font-size: 1.2rem;">
+                        <i class="fas fa-heart" style="margin-right: 10px;"></i>
+                        Welcome to your birthday surprise, Aqsa!
+                        <i class="fas fa-heart" style="margin-left: 10px;"></i>
+                    </span>
+                `;
+                
+                document.body.appendChild(welcomeMessage);
+                
+                // Remove after 5 seconds
+                setTimeout(() => {
+                    if(welcomeMessage.parentNode) {
+                        document.body.removeChild(welcomeMessage);
+                    }
+                }, 5000);
+            }, 2000);
+        };
+    </script>
+</body>
+</html>
